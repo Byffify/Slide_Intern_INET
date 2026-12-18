@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Borworn Kultumyotin · INET Software Engineer Intern</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=block" rel="stylesheet">
+<style>
+:root {
+  --ink: #000; --ink-2: #262626; --ink-3: #555; --line: #c9c9c9; --bg: #fff; --tint: #f6f6f6;
+  --pad: 150px;
+  --serif: var(--sans);
+  --sans: "Inter", "IBM Plex Sans Thai", system-ui, sans-serif;
+  --mono: var(--sans);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #e9e9e9; overflow: hidden; }
+body { font-family: var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+#stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: center; }
+.slide { position: absolute; inset: 0; background: var(--bg); opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility 0s linear .45s; }
+.slide.on { opacity: 1; visibility: visible; transition: opacity .45s ease; }
+.abs { position: absolute; }
+
+/* entrance: small rise + fade, staggered by --i */
+.in { opacity: 0; transform: translateY(14px); }
+.slide.on .in { animation: rise .7s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--i, 0) * 90ms + 150ms); }
+@keyframes rise { to { opacity: 1; transform: none; } }
+html.still .in { opacity: 1; transform: none; animation: none !important; }
+
+/* chrome */
+.top { left: var(--pad); right: var(--pad); top: 62px; display: flex; justify-content: space-between; font: 500 19px/1 var(--sans); text-transform: uppercase; letter-spacing: .12em; color: var(--ink-3); letter-spacing: .02em; }
+.foot { left: var(--pad); right: var(--pad); bottom: 52px; display: flex; justify-content: space-between; align-items: center; font: 400 20px/1 var(--sans); color: var(--ink-3); border-top: 1px solid var(--line); padding-top: 22px; }
+.foot b { font: 500 20px/1 var(--mono); color: var(--ink-2); }
+
+/* type */
+.kick { font: 500 22px/1 var(--sans); color: var(--ink-3); letter-spacing: .01em; }
+.kick b { color: var(--ink); font-weight: 600; }
+.h2 { font: 600 84px/1.08 var(--serif); letter-spacing: -.02em; }
+.h2 .g { color: var(--ink-3); font-weight: 400; }
+.lede { font: 400 30px/1.5 var(--sans); color: var(--ink-2); }
+.body { font: 400 26px/1.55 var(--sans); color: var(--ink-2); }
+.body b, .lede b { color: var(--ink); font-weight: 600; }
+.label { font: 500 20px/1 var(--mono); color: var(--ink-3); text-transform: uppercase; letter-spacing: .02em; }
+.num { font: 600 120px/.9 var(--serif); letter-spacing: -.03em; }
+.tag { display: inline-block; font: 400 21px/1 var(--mono); color: var(--ink-2); border: 1px solid var(--line); border-radius: 100px; padding: 9px 16px; margin: 0 8px 10px 0; }
+.small { font: 400 20px/1.5 var(--sans); color: var(--ink-3); }
+
+/* list with mono index */
+.list { display: grid; gap: 30px; }
+.li { display: grid; grid-template-columns: 64px 1fr; border-top: 1px solid var(--line); padding-top: 22px; }
+.li > span { font: 500 22px/1.4 var(--mono); color: var(--ink-3); }
+.li b { display: block; font: 600 30px/1.3 var(--sans); color: var(--ink); }
+.li p { margin-top: 8px; font: 400 23px/1.5 var(--sans); color: var(--ink-2); }
+
+/* boxes */
+.box { border: 1px solid var(--line); border-radius: 18px; padding: 30px 32px; background: var(--bg); }
+.box.dark { background: var(--ink); border-color: var(--ink); color: #fff; }
+.box.dark .label { color: #a6a6a6; }
+.box.dark p, .box.dark .body { color: #d9d9d9; }
+.box h4 { font: 600 32px/1.25 var(--sans); margin-top: 14px; }
+.box p { font: 400 22px/1.5 var(--sans); color: var(--ink-2); margin-top: 10px; }
+.arrow { font: 400 44px/1 var(--mono); color: var(--ink-3); display: grid; place-items: center; }
+
+/* phone flow */
+.flow { display: flex; align-items: flex-start; gap: 0; }
+.flow .arrow { width: 50px; height: 430px; font-size: 34px; }
+.phone { width: 199px; height: 430px; border-radius: 26px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 18px 40px rgba(0,0,0,.08); background: #fff; }
+.phone img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.cap { margin-top: 18px; font: 600 22px/1.3 var(--sans); color: var(--ink); }
+.cap span { display: block; font: 500 16px/1 var(--mono); color: var(--ink-3); margin-bottom: 8px; }
+.cap small { display: block; margin-top: 4px; font: 400 17px/1.35 var(--sans); color: var(--ink-3); }
+
+/* iPhone-style device frame, rising from the bottom */
+.dev { position: relative; width: 408px; height: 600px; overflow: hidden; padding: 0 4px; }
+.dev::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 110px; background: linear-gradient(rgba(255,255,255,0), #fff 85%); }
+.iphone { position: relative; width: 400px; height: 720px; background: #1c1c1e; border-radius: 60px 60px 0 0; padding: 12px 12px 0;
+          box-shadow: inset 0 0 0 2px #48484a; }
+.iphone::before, .iphone::after { content: ""; position: absolute; width: 4px; background: #2c2c2e; border-radius: 2px; }
+.iphone::before { left: -4px; top: 150px; height: 64px; box-shadow: 0 84px 0 #2c2c2e; }
+.iphone::after { right: -4px; top: 190px; height: 96px; }
+.iphone .scr { height: 100%; border-radius: 48px 48px 0 0; overflow: hidden; }
+.iphone .scr img { display: block; width: 100%; }
+.sb { position: relative; height: 50px; display: flex; align-items: center; justify-content: space-between; padding: 4px 34px 0 42px; font: 600 17px/1 var(--sans); color: #111; }
+.island { position: absolute; left: 50%; top: 11px; width: 116px; height: 33px; margin-left: -58px; background: #000; border-radius: 20px; }
+.sb .ic { display: flex; align-items: center; gap: 7px; }
+.sig { display: flex; align-items: flex-end; gap: 2px; height: 12px; }
+.sig b { width: 3px; background: #111; border-radius: 1px; }
+.sig b:nth-child(1) { height: 4px; } .sig b:nth-child(2) { height: 6px; } .sig b:nth-child(3) { height: 9px; } .sig b:nth-child(4) { height: 12px; }
+.bat { position: relative; width: 25px; height: 12px; border: 1.5px solid #111; border-radius: 4px; opacity: .9; }
+.bat::before { content: ""; position: absolute; inset: 1.5px; right: 5px; background: #111; border-radius: 1.5px; }
+.bat::after { content: ""; position: absolute; right: -4px; top: 3px; width: 2px; height: 4px; background: #111; border-radius: 0 1px 1px 0; }
+
+/* resume-style blocks */
+.flow.md .phone { width: 240px; height: 500px; border-radius: 18px; }
+.flow.md .arrow { width: 12px; height: 500px; font-size: 0; }
+.tight .bul { gap: 6px; }
+.tight .bul li { font-size: 20px; line-height: 1.45; }
+.tight .sec + .sec { margin-top: 20px; }
+.tight .sec .label { padding-bottom: 10px; margin-bottom: 10px; }
+.qrs { display: flex; gap: 22px; }
+.qr { display: grid; justify-items: center; gap: 8px; }
+.qr img { width: 112px; height: 112px; display: block; image-rendering: pixelated; }
+.qr span { font: 500 15px/1 var(--sans); color: var(--ink-3); letter-spacing: .04em; }
+
+.flow.sm .phone { width: 180px; height: 390px; }
+.flow.sm .arrow { width: 36px; height: 390px; font-size: 28px; }
+.h3 { font: 600 58px/1.25 var(--sans); letter-spacing: -.02em; }
+.h3 .g { color: var(--ink-3); font-weight: 400; }
+.ov { font: 400 24px/1.5 var(--sans); color: var(--ink-2); }
+.ov b { color: var(--ink); font-weight: 600; }
+.sec + .sec { margin-top: 30px; }
+.sec .label { padding-bottom: 12px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+.bul { list-style: none; display: grid; gap: 10px; }
+.bul li { position: relative; padding-left: 24px; font: 400 22px/1.5 var(--sans); color: var(--ink-2); }
+.bul li::before { content: ""; position: absolute; left: 2px; top: 14px; width: 8px; height: 2px; background: var(--ink); }
+.bul li b { color: var(--ink); font-weight: 600; }
+.bul.big { gap: 16px; }
+.bul.big li { font-size: 27px; line-height: 1.45; padding-left: 28px; }
+.bul.big li::before { top: 18px; width: 11px; }
+.stk .tag { font-size: 18px; padding: 8px 14px; margin: 0 6px 8px 0; }
+.frame { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 18px 40px rgba(0,0,0,.08); }
+.frame .bar { height: 34px; background: var(--tint); border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 8px; padding: 0 14px; }
+.frame .bar i { width: 11px; height: 11px; border-radius: 50%; background: #d4d4d4; }
+.frame .bar span { margin-left: 14px; font: 400 15px/1 var(--mono); color: var(--ink-3); }
+.frame img { display: block; width: 100%; }
+.photo { border-radius: 14px; overflow: hidden; border: 6px solid #fff; box-shadow: 0 18px 40px rgba(0,0,0,.14); }
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cap2 { font: 400 17px/1.4 var(--sans); color: var(--ink-3); margin-top: 12px; }
+.flowc { display: flex; flex-wrap: wrap; gap: 6px 4px; align-items: center; margin-top: 4px; }
+.flowc code { font: 500 17px/1 var(--mono); color: var(--ink); background: var(--tint); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; }
+.flowc em { font: 400 17px/1 var(--mono); color: var(--ink-3); font-style: normal; }
+
+/* cover, agenda, about, conclusion, Q&A */
+.nv { --navy: #14305a; --ink: #15191f; --ink-2: #333a44; --ink-3: #5b6470; --line: #d9dde3; --tint: #f1f4f8; font-size: 30px; line-height: 1.5; color: var(--ink-2);
+  & > * { position: absolute; }
+  ol { list-style: none; } a { color: inherit; text-decoration: none; }
+  b, h1, h2, h3 { font-weight: 600; color: var(--ink); }
+  h1 { left: 150px; top: 88px; font-size: 72px; line-height: 1.15; letter-spacing: -.02em; white-space: nowrap; }
+  .foot b { font-weight: 500; color: #262626; }
+  .agenda { left: 150px; top: 244px; width: 1620px; }
+  .agenda li { display: grid; grid-template-columns: 80px 1fr; padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .agenda li:first-child { padding-top: 0; } .agenda li:last-child { border: 0; padding-bottom: 0; }
+  .agenda span { font-size: 40px; line-height: 1.4; color: var(--navy); font-weight: 600; }
+  .agenda h3 { font-size: 40px; line-height: 1.4; } .agenda p { font-size: 28px; color: var(--ink-3); }
+  .portrait { display: block; left: 150px; top: 256px; width: 400px; height: 560px; object-fit: cover; border-radius: 12px; }
+  .col { top: 256px; display: flex; flex-direction: column; gap: 44px; }
+  .col h2 { font-size: 28px; color: var(--navy); padding-bottom: 10px; margin-bottom: 16px; border-bottom: 1px solid var(--line); }
+  .col p { font-size: 28px; line-height: 1.55; } .col small { display: block; font-size: 24px; color: var(--ink-3); }
+  .col p.course { font-size: 26px; line-height: 1.6; color: var(--ink); }
+  .skills h3 { font-size: 21px; font-weight: 400; color: var(--ink-3); line-height: 1.3; margin: 6px 0 10px; }
+  .skills p { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+  .skills span { font-size: 22px; line-height: 1; padding: 10px 17px; border: 1px solid var(--line); border-radius: 40px; color: var(--ink); }
+  .three { left: 150px; top: 276px; width: 1620px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 60px; }
+  .three svg { width: 64px; height: 64px; stroke: var(--navy); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 32px; }
+  .three h2 { font-size: 42px; line-height: 1.35; } .three p { font-size: 29px; line-height: 1.5; margin-top: 14px; color: var(--ink-3); }
+  .close { left: 150px; top: 692px; width: 1620px; background: var(--tint); border-radius: 12px; padding: 52px 60px; font-size: 38px; line-height: 1.5; color: var(--ink); } .close b { color: var(--navy); }
+  .contact { top: 560px; font-size: 34px; line-height: 1.5; } .contact div { display: grid; grid-template-columns: 200px 1fr; padding: 10px 0; } .contact b { font-weight: 400; }
+}
+.nv.navy { background: #14305a; color: #d5deeb; }
+.nv.navy h1, .nv.navy b { color: #fff; }
+
+#hint { position: fixed; right: 18px; bottom: 14px; font: 12px var(--mono); color: #999; }
+@media print { #hint { display: none; } }
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 01 About -->
+<section class="slide nv navy" data-name="Cover">
+  <h1 style="top:340px;font-size:128px">Borworn Kultumyotin</h1>
+  <p style="left:156px;top:512px;font-size:52px"><b>Software Engineer Intern</b></p>
+  <p style="left:156px;top:602px;font-size:34px">นักศึกษาชั้นปีที่ 3 เทคโนโลยีสารสนเทศ มจธ.</p>
+  <p style="left:156px;bottom:96px;font-size:28px">นำเสนอต่อ บริษัท อินเทอร์เน็ตประเทศไทย จำกัด (มหาชน)<br>18 ธันวาคม 2569</p>
+</section>
+
+<section class="slide nv" data-name="Agenda">
+  <h1>Agenda</h1>
+  <ol class="agenda">
+    <li><span>1</span><div><h3>About Me</h3><p>การศึกษา ทักษะ และสไตล์การทำงาน</p></div></li>
+    <li><span>2</span><div><h3>Projects</h3><p>Khonnai, Empires of the New World,<br>KEEPHUB, Study Plan System</p></div></li>
+    <li><span>3</span><div><h3>Experience &amp; Activities</h3><p>Teaching Assistant, UniHack และ Case Discovery</p></div></li>
+    <li><span>4</span><div><h3>Conclusion</h3><p>สิ่งที่นำมาช่วยทีมได้</p></div></li>
+    <li><span>5</span><div><h3>Q&amp;A</h3></div></li>
+  </ol>
+  <div class="abs foot"><span></span><b>02 / 11</b></div>
+</section>
+
+<section class="slide nv" data-name="About">
+  <h1>About Me</h1>
+  <img class="portrait" src="assets/portrait.jpg" alt="Borworn Kultumyotin">
+  <div class="col" style="left:620px;width:630px"><div><h2>การศึกษา</h2><p><b>B.Sc. Information Technology, KMUTT</b><small>ชั้นปีที่ 3 สาย Full-Stack, GPA 3.45</small></p></div><div><h2>วิชาที่เกี่ยวข้อง</h2><p class="course">Data Structures and Algorithms, Frontend / Backend Development Framework, Relational Database Concepts and Design, Software Analysis and Design, System Deployment, Linux and Shell Scripting, Computer Networks, Cyber Security, Digital Startup and Entrepreneurship</p></div><div><h2>สไตล์การทำงาน</h2><p class="course">คุยกับผู้ใช้ก่อน แล้วแยกแก้ปัญหาทีละส่วน</p></div></div>
+  <div class="col" style="left:1320px;width:450px"><div><h2>Technical Skills</h2><div class="skills">
+      <h3>Programming Languages</h3><p><span>JavaScript</span><span>TypeScript</span><span>Python</span><span>Java</span><span>HTML</span><span>CSS</span></p>
+      <h3>Frameworks &amp; Tools</h3><p><span>React</span><span>Vue.js</span><span>Tailwind CSS</span><span>Node.js</span><span>Express.js</span><span>MySQL</span><span>Docker</span><span>Git</span><span>Vercel</span><span>Figma</span></p>
+      <h3>AI Coding Assistants</h3><p><span>Claude Code</span><span>Codex</span></p></div></div></div>
+  <div class="abs foot"><span></span><b>03 / 11</b></div>
+</section>
+
+<section class="slide" data-name="Khonnai">
+  <div class="abs top"><span>Projects · 01 / 04</span><span>Oct 2026 – ปัจจุบัน</span></div>
+  <div class="abs" style="left:150px;right:150px;top:140px">
+    <div class="kick in" style="--i:1"><b>Co-Founder &amp; CTO</b> · สตาร์ทอัพ ทีม 3 คน</div>
+    <div class="h3 in" style="--i:2;margin-top:20px">Khonnai <span class="g">แอปสต็อกและออกบิลสำหรับร้าน SME</span></div>
+  </div>
+  <div class="abs qrs in" style="--i:2;right:150px;top:128px"><div class="qr"><img src="assets/qr-khonnai-web.png" alt="QR เว็บไซต์"><span>เว็บไซต์</span></div></div>
+  <div class="abs" style="left:150px;top:330px;display:grid;grid-template-columns:408px 408px;column-gap:40px">
+    <div class="cap in" style="--i:4;margin:0 0 18px"><span style="display:inline;margin-right:12px">01</span>ขาย <small style="display:inline;margin-left:10px">เลือกไซซ์ · สี · จำนวน</small></div>
+    <div class="cap in" style="--i:5;margin:0 0 18px"><span style="display:inline;margin-right:12px">02</span>ออกบิลเงินสด <small style="display:inline;margin-left:10px">ตัดสต็อกให้อัตโนมัติ</small></div>
+    <div class="dev in" style="--i:4"><div class="iphone"><div class="scr" style="background:#fff"><div class="sb"><span>9:41</span><i class="island"></i><span class="ic"><i class="sig"><b></b><b></b><b></b><b></b></i><i class="bat"></i></span></div><img src="assets/kn-2-sell-pick-big.png" alt="หน้าขาย เลือกไซซ์ สี และจำนวนแพ็ก"></div></div></div>
+    <div class="dev in" style="--i:5"><div class="iphone"><div class="scr" style="background:#f1f5f9"><div class="sb"><span>9:41</span><i class="island"></i><span class="ic"><i class="sig"><b></b><b></b><b></b><b></b></i><i class="bat"></i></span></div><img src="assets/kn-3-bill-big.png" alt="บิลเงินสดที่ออกแล้ว ตัดสต็อก 2 แพ็ก"></div></div></div>
+  </div>
+  <div class="abs in tight" style="--i:8;left:1060px;right:150px;top:330px">
+    <div class="sec"><div class="label">หน้าที่</div>
+      <ul class="bul">
+        <li>พัฒนา MVP เฉพาะฝั่ง Frontend เพื่อ validate ปัญหากับ<b>ร้านค้านำร่อง 1 ร้าน</b>ก่อน</li>
+        <li>ออกแบบ UI และ flow หลัก (เพิ่มสต็อก → ขาย → ออกบิล → สต็อกตัดอัตโนมัติ) จากปัญหาที่ลงไป validate กับร้านค้าหน้างาน</li>
+        <li>พัฒนา Frontend ด้วย React + TypeScript โดยใช้ Claude Code เป็น AI coding assistant <b>ตรวจทุก diff และทดสอบบน browser</b></li>
+        <li>ตั้งค่า auto-deploy บน Vercel จาก GitHub</li>
+      </ul></div>
+    <div class="sec"><div class="label">ผลลัพธ์</div>
+      <ul class="bul">
+        <li>แก้ปัญหาจาก pilot usability test <b>ครบ 7 ข้อ</b></li>
+        <li>เป็นผู้นำยื่นขอทุน TED Youth Startup Fund <b>150,000 บาท</b> (อยู่ระหว่างพิจารณา)</li>
+      </ul></div>
+    <div class="sec stk"><div class="label">Stack</div>
+      <div><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">JavaScript</span><span class="tag">Tailwind CSS</span><span class="tag">Vercel</span><span class="tag">Claude Code</span></div></div>
+  </div>
+  <div class="abs foot"><span></span><b>04 / 11</b></div>
+</section>
+
+<section class="slide" data-name="Empires">
+  <div class="abs top"><span>Projects · 02 / 04</span><span>Dec 2026</span></div>
+  <div class="abs" style="left:150px;right:150px;top:140px">
+    <div class="kick in" style="--i:1"><b>On-chain &amp; Deployment</b> · AI Arcade on KUB Chain Hackathon · ทีม 3 คน</div>
+    <div class="h3 in" style="--i:2;margin-top:20px">Empires of the New World</div>
+    <p class="ov in" style="--i:3;margin-top:18px">บอร์ดเกมออนไลน์บน KUB Chain</p>
+  </div>
+  <div class="abs qrs in" style="--i:2;right:150px;top:128px"><div class="qr"><img src="assets/qr-kub-store.png" alt="QR KUB Store"><span>เล่นเกม</span></div><div class="qr"><img src="assets/qr-kub-gh.png" alt="QR GitHub"><span>GitHub</span></div></div>
+  <div class="abs frame in" style="--i:4;left:150px;top:400px;width:800px">
+    <div class="bar"><i></i><i></i><i></i><span>Empires of the New World</span></div>
+    <img src="assets/kub-game.png" alt="กระดานแผนที่โลกในเกม Empires of the New World">
+  </div>
+  <div class="abs photo in" style="--i:5;left:745px;top:705px;width:255px;height:255px">
+    <img src="assets/kub-poster.jpg" alt="โปสเตอร์ KUB Hackathon: AI Arcade on KUB Chain">
+  </div>
+  <div class="abs in tight" style="--i:6;left:1060px;right:150px;top:400px">
+    <div class="sec"><div class="label">หน้าที่</div>
+      <ul class="bul">
+        <li>พัฒนา <b>Smart Contract (Solidity)</b> สำหรับเหรียญ CROWN, สกิน NFT และบันทึกผลการแข่ง พร้อม test</li>
+        <li>เชื่อม Node.js server กับ KUB Chain ให้บันทึกแมตช์ออนไลน์ผ่านคิว โดยเกมไม่ต้องรอ transaction</li>
+        <li>ทำระบบเชื่อม wallet, ร้านสกิน และ leaderboard ที่อ่านข้อมูลจาก contract</li>
+        <li>เตรียมการ deploy ด้วย Docker และ Render</li>
+      </ul></div>
+    <div class="sec"><div class="label">ผลลัพธ์</div>
+      <ul class="bul">
+        <li>ผ่านเข้ารอบ <b>Top 30 Finalists จาก 107 ทีม</b></li>
+        <li>Deploy contract ขึ้น <b>KUB Mainnet</b> และเปิดให้เล่นบน KUB Store</li>
+      </ul></div>
+    <div class="sec stk"><div class="label">Stack</div>
+      <div><span class="tag">JavaScript</span><span class="tag">Solidity</span><span class="tag">Hardhat</span><span class="tag">ethers.js</span><span class="tag">Node.js</span><span class="tag">Three.js</span><span class="tag">Docker</span><span class="tag">Claude Code</span></div></div>
+  </div>
+  <div class="abs foot"><span></span><b>05 / 11</b></div>
+</section>
+
+<section class="slide" data-name="KEEPHUB">
+  <div class="abs top"><span>Projects · 03 / 04</span><span>Oct 2026</span></div>
+  <div class="abs" style="left:150px;right:150px;top:140px">
+    <div class="kick in" style="--i:1"><b>UX/UI Spec &amp; Frontend</b> · U-Hackathon 2026 · ทีม 4 คน</div>
+    <div class="h3 in" style="--i:2;margin-top:20px">KEEPHUB <span class="g">ตลาดซื้อขายซอร์สโค้ดบน Web3</span></div>
+    <p class="ov in" style="--i:3;margin-top:18px">แพลตฟอร์มให้นักพัฒนาแสดงเว็บไซต์ของตัวเองและขายซอร์สโค้ด สร้างบนบล็อกเชน <b>Avalanche</b></p>
+  </div>
+  <div class="abs qrs in" style="--i:2;right:150px;top:128px"><div class="qr"><img src="assets/qr-keephub-web.png" alt="QR เว็บไซต์"><span>เว็บไซต์</span></div><div class="qr"><img src="assets/qr-keephub-gh.png" alt="QR GitHub"><span>GitHub</span></div></div>
+  <div class="abs frame in" style="--i:4;left:150px;top:400px;width:800px">
+    <div class="bar"><i></i><i></i><i></i><span>u-hackathon-keephub.vercel.app</span></div>
+    <img src="assets/kh-home.png" alt="หน้าแรกของ KEEPHUB">
+  </div>
+  <div class="abs photo in" style="--i:5;left:640px;top:690px;width:360px;height:270px">
+    <img src="assets/kh-event.jpg" alt="ทีม KEEPHUB ในงาน U-Hackathon 2026">
+  </div>
+  <div class="abs in" style="--i:6;left:1110px;right:150px;top:400px">
+    <div class="sec"><div class="label">หน้าที่</div>
+      <ul class="bul">
+        <li>เขียน <b>UX/UI spec และ API contract</b> ที่ทีมใช้เป็นข้อตกลงเชื่อม Frontend กับ Backend</li>
+        <li>ดูแลฝั่ง Frontend ด้วย React โดยใช้ Codex ทำงานตาม workflow skill ของ Matt Pocock
+          <div class="flowc"><code>/grill-with-docs</code><em>→</em><code>/to-spec</code><em>→</em><code>/to-tickets</code><em>→</em><code>/implement</code><em>→</em><code>/code-review</code><em>→</em><code>/retro</code></div></li>
+      </ul></div>
+    <div class="sec"><div class="label">ผลลัพธ์</div>
+      <ul class="bul">
+        <li>Frontend ของ marketplace ใช้งานได้จริง deploy บน Vercel จาก GitHub</li>
+      </ul></div>
+    <div class="sec stk"><div class="label">Stack</div>
+      <div><span class="tag">React</span><span class="tag">JavaScript</span><span class="tag">Web3</span><span class="tag">Avalanche</span><span class="tag">UX/UI Design</span><span class="tag">Codex</span><span class="tag">Vercel</span></div></div>
+  </div>
+  <div class="abs foot"><span></span><b>06 / 11</b></div>
+</section>
+
+<section class="slide" data-name="Study Plan">
+  <div class="abs top"><span>Projects · 04 / 04</span><span>Nov – Dec 2025</span></div>
+  <div class="abs" style="left:150px;right:150px;top:140px">
+    <div class="kick in" style="--i:1"><b>Full-Stack Developer</b> · โปรเจกต์รายวิชา · ทีม Agile 3 คน · 4 sprint</div>
+    <div class="h3 in" style="--i:2;margin-top:20px">Study Plan and Course Reservation System</div>
+    <p class="ov in" style="--i:3;margin-top:18px">เว็บให้นักศึกษา IT KMUTT ประกาศแผนการเรียน (study plan) และจองรายวิชาสำหรับภาคเรียนถัดไป</p>
+  </div>
+  <div class="abs qrs in" style="--i:2;right:150px;top:128px"><div class="qr"><img src="assets/qr-studyplan-gh.png" alt="QR GitHub"><span>GitHub</span></div></div>
+  <div class="abs frame in" style="--i:4;left:150px;top:400px;width:820px">
+    <div class="bar"><i></i><i></i><i></i><span>B.Sc.IT – Study Plans</span></div>
+    <img src="assets/sp-plans.png" alt="หน้ารายการแผนการเรียน 9 แผน">
+  </div>
+  <div class="abs in" style="--i:5;left:1110px;right:150px;top:400px">
+    <div class="sec"><div class="label">หน้าที่</div>
+      <ul class="bul">
+        <li>พัฒนาหน้าจองรายวิชาและหน้าประกาศแผนการเรียน พร้อม client-side logic และ error handling ครอบคลุม <b>9 แผนการเรียน</b></li>
+        <li>พัฒนา <b>RESTful CRUD API</b> ด้วย Express.js และ Prisma บน MySQL</li>
+      </ul></div>
+    <div class="sec"><div class="label">ผลลัพธ์</div>
+      <ul class="bul">
+        <li>ผ่าน test case ของอาจารย์</li>
+        <li>Deploy ด้วย Docker Compose บน server ของคณะ ครบ 4 sprint</li>
+      </ul></div>
+    <div class="sec stk"><div class="label">Stack</div>
+      <div><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">Prisma</span><span class="tag">MySQL</span><span class="tag">Docker Compose</span></div></div>
+  </div>
+  <div class="abs foot"><span></span><b>07 / 11</b></div>
+</section>
+
+<section class="slide" data-name="Experience">
+  <div class="abs top"><span>Experience</span><span>July 2025 &amp; July 2026</span></div>
+  <div class="abs" style="left:150px;right:150px;top:140px">
+    <div class="h3 in" style="--i:1;font-size:76px;line-height:1.1">Teaching Assistant</div>
+    <div class="in" style="--i:2;margin-top:18px;font:500 32px/1.3 var(--sans);color:var(--ink-2)">SIT Starter Pack · คณะเทคโนโลยีสารสนเทศ KMUTT</div>
+  </div>
+  <div class="abs photo in" style="--i:4;left:150px;top:340px;width:850px;height:566px">
+    <img src="assets/ta-2.jpg" alt="ช่วยน้องปี 1 ระหว่างกิจกรรม SIT Starter Pack">
+  </div>
+  <div class="abs photo in" style="--i:5;left:710px;top:700px;width:340px;height:227px">
+    <img src="assets/ta-1.jpg" alt="ดูแลกลุ่มน้องในห้องแล็บ">
+  </div>
+  <div class="abs in" style="--i:5;left:1110px;right:150px;top:340px">
+    <div class="sec"><div class="label">หน้าที่</div>
+      <ul class="bul big">
+        <li>ดูแลนักศึกษาปี 1 <b>กลุ่มละ 5–6 คน</b></li>
+        <li>สอน <b>Python, Git/GitHub และ Design Thinking</b></li>
+        <li>นำ retrospective ประจำวัน <b>1 ใน 7 วัน</b> รวบรวม feedback จากทีมว่าติดปัญหาอะไร</li>
+      </ul></div>
+    <div class="sec"><div class="label">ขอบเขต</div>
+      <div style="display:flex;gap:64px;margin-top:22px">
+        <div><div class="num" style="font-size:88px">30+</div><div class="small" style="margin-top:10px">น้องที่ดูแล</div></div>
+        <div><div class="num" style="font-size:88px">2</div><div class="small" style="margin-top:10px">รุ่น</div></div>
+      </div></div>
+  </div>
+  <div class="abs foot"><span></span><b>08 / 11</b></div>
+</section>
+
+<section class="slide" data-name="Competitions">
+  <div class="abs top"><span>Competitions</span><span>Aug 2026 · Apr 2026</span></div>
+  <div class="abs" style="left:150px;right:150px;top:134px;display:grid;grid-template-columns:1fr 1fr;gap:80px">
+    <div class="in tight" style="--i:1">
+      <div class="kick"><b>First Round Participant</b> · ทีม 4 คน · Chula Tech Startup × CSII</div>
+      <div style="margin-top:14px;font:600 36px/1.25 var(--sans);letter-spacing:-.015em;white-space:nowrap">UniHack 2026 (AI &amp; Safety Challenge)</div>
+      <div class="frame" style="width:520px;margin:24px 0 26px;box-shadow:0 12px 30px rgba(0,0,0,.08)"><img src="assets/cert-unihack.png" alt="ใบประกาศ UniHack 2026"></div>
+      <div class="sec"><div class="label">หน้าที่</div><ul class="bul">
+        <li>นำการวิเคราะห์สถานการณ์: เหยื่อเพจที่พักปลอม <b>2,076 ราย/เดือน</b> ได้เงินคืนเพียง 2%</li>
+        <li>เสนอโมเดล escrow วาง implementation plan และ GTM plan</li>
+        <li>ออกแบบหน้าจอแอป</li>
+      </ul></div>
+      <div class="sec"><div class="label">ผลลัพธ์</div><ul class="bul">
+        <li>เข้าร่วมรอบแรก จากผู้สมัคร <b>462 ทีม (1,698 คน)</b></li>
+      </ul></div>
+    </div>
+    <div class="in tight" style="--i:2">
+      <div class="kick"><b>University Track Participant</b> · ร่วมกับ MK Group</div>
+      <div style="margin-top:14px;font:600 36px/1.25 var(--sans);letter-spacing:-.015em;white-space:nowrap">Chulalongkorn Case Discovery 2026</div>
+      <div class="frame" style="width:520px;margin:24px 0 26px;box-shadow:0 12px 30px rgba(0,0,0,.08)"><img src="assets/cert-casediscovery.png" alt="ใบประกาศ Chulalongkorn Case Discovery 2026"></div>
+      <div class="sec"><div class="label">หน้าที่</div><ul class="bul">
+        <li>วิเคราะห์กำไร MK ที่ลดลงจาก <b>1,707 เหลือ 836 ล้านบาท</b> (2023–2025)</li>
+        <li>ทำ Market Mapping และ persona ลูกค้า Gen Z / Millennial</li>
+        <li>เขียน Executive Summary ของแบรนด์ย่อย MK 299</li>
+      </ul></div>
+      <div class="sec"><div class="label">ผลลัพธ์</div><ul class="bul">
+        <li>แผน MK 299 คาดการณ์กำไร <b>310 ล้านบาท/ปี</b> และ 200 สาขาภายในปี 2028</li>
+      </ul></div>
+    </div>
+  </div>
+  <div class="abs foot"><span></span><b>09 / 11</b></div>
+</section>
+
+<section class="slide nv" data-name="Conclusion">
+  <h1>Conclusion</h1>
+  <div class="three">
+    <div><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5" transform="translate(0 -1)"/></svg><h2>ทำได้ทั้งหน้าเว็บและ API</h2><p>React และ TypeScript จาก Khonnai<br>Express และ MySQL จาก Study Plan</p></div>
+    <div><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6.500 7-6.500s7 2.500 7 6.500M16 4.500a4 4 0 010 7M18.500 15c2.200.9 3.500 2.900 3.500 6"/></svg><h2>เริ่มจากปัญหาของผู้ใช้</h2><p>คุยกับร้านก่อนออกแบบ<br>แล้วแก้ตามผลทดสอบจริง</p></div>
+    <div><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.500"/><circle cx="19" cy="5" r="2.500"/><circle cx="19" cy="19" r="2.500"/><path d="M7.300 11l9.400-4.800M7.300 13l9.400 4.800"/></svg><h2>ทำงานร่วมกับทีมได้</h2><p>ทั้ง 4 โปรเจกต์เป็นงานทีม 3–4 คน<br>เขียน spec ให้ทีมใช้ใน KEEPHUB</p></div>
+  </div>
+  <p class="close">พร้อมช่วยทีมใน<b>งาน Frontend และ REST API</b><br>และตั้งใจมาเรียนรู้การพัฒนาระบบขนาดใหญ่บน Cloud กับ INET</p>
+  <div class="abs foot"><span></span><b>10 / 11</b></div>
+</section>
+
+<section class="slide nv navy" data-name="Q&amp;A">
+  <h1 style="top:220px;font-size:128px">Q&amp;A</h1>
+  <p style="left:156px;top:392px;font-size:40px">ขอบคุณที่รับฟัง ยินดีตอบทุกคำถาม</p>
+  <div class="contact" style="left:156px">
+    <div><span>Email</span><b>borworn.kultumyotin@gmail.com</b></div>
+    <div><span>Phone</span><b>098-669-9931</b></div>
+    <div><span>GitHub</span><b><a href="https://github.com/Byffify">github.com/Byffify</a></b></div>
+    <div><span>LinkedIn</span><b><a href="https://linkedin.com/in/borworn-kultumyotin">linkedin.com/in/borworn-kultumyotin</a></b></div>
+  </div>
+</section>
+</div>
+<div id="hint">← → เปลี่ยนหน้า</div>
+<script>
+const stage = document.getElementById('stage');
+const slides = [...document.querySelectorAll('.slide')];
+let cur = Math.max(0, Math.min(slides.length - 1, (+new URLSearchParams(location.search).get('s') || 1) - 1));
+function fit() { const k = Math.min(innerWidth / 1920, innerHeight / 1080); stage.style.transform = `translate(-50%,-50%) scale(${k})`; }
+function go(n) { cur = Math.max(0, Math.min(slides.length - 1, n)); slides.forEach((s, i) => s.classList.toggle('on', i === cur)); }
+window.goSlide = go;
+addEventListener('resize', fit);
+addEventListener('keydown', e => {
+  if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) go(cur + 1);
+  if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) go(cur - 1);
+  if (e.key === 'Home') go(0);
+  if (e.key === 'End') go(slides.length - 1);
+  if (e.key === 'f') document.documentElement.requestFullscreen?.();
+});
+document.querySelectorAll('a').forEach(a => { a.target = '_blank'; });
+addEventListener('click', e => e.target.closest('a') || go(cur + (e.clientX < innerWidth / 3 ? -1 : 1)));
+fit(); go(cur);
+</script>
+</body>
+</html>

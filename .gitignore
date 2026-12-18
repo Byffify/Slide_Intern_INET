@@ -1,0 +1,6 @@
+# Only the deck itself is deployed. Everything else stays on this computer.
+tools/
+shots/
+*.pdf
+*-notes.md
+__pycache__/
