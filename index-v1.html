@@ -162,6 +162,22 @@ html.still .in { opacity: 1; transform: none; animation: none !important; }
 .nv.navy { background: #14305a; color: #d5deeb; }
 .nv.navy h1, .nv.navy b { color: #fff; }
 
+/* One type scale for the whole deck: label 20 / body 22 / secondary 18 / tag 18, weights 400 and 600 only */
+:root { --ink: #15191f; --ink-2: #333a44; --ink-3: #5b6470; --line: #d9dde3; --tint: #f1f4f8; --navy: #14305a; }
+.label, .nv .col h2 { font: 600 20px/1.3 var(--sans); color: var(--navy); text-transform: none; letter-spacing: 0; }
+.bul li, .bul.big li, .tight .bul li, .ov, .nv .col p, .nv .col p.course, .nv .agenda p, .nv .three p { font-size: 22px; line-height: 1.5; }
+.bul li, .bul.big li { padding-left: 24px; }
+.bul li::before, .bul.big li::before { top: .72em; width: 10px; }
+.bul, .bul.big, .tight .bul { gap: 8px; }
+.kick, .cap { font-size: 20px; font-weight: 400; } .kick b, .cap { font-weight: 600; }
+.small, .nv .col small, .nv .skills h3, .cap small { font-size: 18px; font-weight: 400; color: var(--ink-3); }
+.tag, .stk .tag, .nv .skills span { font-size: 18px; font-weight: 400; line-height: 1; padding: 8px 14px; color: var(--ink); }
+.top, .foot b, .nv .foot b, .label, .cap span, .qr span, .flowc code { font-weight: 600; }
+.top { font-weight: 400; } .foot b, .nv .foot b { font-weight: 600; color: var(--ink-2); }
+.subtitle { margin-top: 18px; font: 400 22px/1.5 var(--sans); color: var(--ink-2); }
+.nv .col p b { font-size: 22px; }
+.bul b, .nw { white-space: nowrap; }
+
 #hint { position: fixed; right: 18px; bottom: 14px; font: 12px var(--mono); color: #999; }
 @media print { #hint { display: none; } }
 </style>
@@ -224,7 +240,7 @@ html.still .in { opacity: 1; transform: none; animation: none !important; }
     <div class="sec"><div class="label">ผลลัพธ์</div>
       <ul class="bul">
         <li>แก้ปัญหาจาก pilot usability test <b>ครบ 7 ข้อ</b></li>
-        <li>เป็นผู้นำยื่นขอทุน TED Youth Startup Fund <b>150,000 บาท</b> (อยู่ระหว่างพิจารณา)</li>
+        <li>เป็นผู้นำยื่นขอทุน TED Youth Startup Fund <b>150,000 บาท</b> <span class="nw">(อยู่ระหว่างพิจารณา)</span></li>
       </ul></div>
     <div class="sec stk"><div class="label">Stack</div>
       <div><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">JavaScript</span><span class="tag">Tailwind CSS</span><span class="tag">Vercel</span><span class="tag">Claude Code</span></div></div>
@@ -330,8 +346,8 @@ html.still .in { opacity: 1; transform: none; animation: none !important; }
 <section class="slide" data-name="Experience">
   <div class="abs top"><span>Experience</span><span>July 2025 &amp; July 2026</span></div>
   <div class="abs" style="left:150px;right:150px;top:140px">
-    <div class="h3 in" style="--i:1;font-size:76px;line-height:1.1">Teaching Assistant</div>
-    <div class="in" style="--i:2;margin-top:18px;font:500 32px/1.3 var(--sans);color:var(--ink-2)">SIT Starter Pack · คณะเทคโนโลยีสารสนเทศ KMUTT</div>
+    <div class="h3 in" style="--i:1">Teaching Assistant</div>
+    <div class="in subtitle" style="--i:2">SIT Starter Pack · คณะเทคโนโลยีสารสนเทศ KMUTT</div>
   </div>
   <div class="abs photo in" style="--i:4;left:150px;top:340px;width:850px;height:566px">
     <img src="assets/ta-2.jpg" alt="ช่วยน้องปี 1 ระหว่างกิจกรรม SIT Starter Pack">
@@ -363,7 +379,7 @@ html.still .in { opacity: 1; transform: none; animation: none !important; }
       <div style="margin-top:14px;font:600 36px/1.25 var(--sans);letter-spacing:-.015em;white-space:nowrap">UniHack 2026 (AI &amp; Safety Challenge)</div>
       <div class="frame" style="width:520px;margin:24px 0 26px;box-shadow:0 12px 30px rgba(0,0,0,.08)"><img src="assets/cert-unihack.png" alt="ใบประกาศ UniHack 2026"></div>
       <div class="sec"><div class="label">หน้าที่</div><ul class="bul">
-        <li>นำการวิเคราะห์สถานการณ์: เหยื่อเพจที่พักปลอม <b>2,076 ราย/เดือน</b> ได้เงินคืนเพียง 2%</li>
+        <li>นำการวิเคราะห์สถานการณ์: เหยื่อเพจที่พักปลอม <b>2,076 ราย/เดือน</b> <span class="nw">ได้เงินคืนเพียง 2%</span></li>
         <li>เสนอโมเดล escrow วาง implementation plan และ GTM plan</li>
         <li>ออกแบบหน้าจอแอป</li>
       </ul></div>
