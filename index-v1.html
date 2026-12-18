@@ -177,6 +177,16 @@ html.still .in { opacity: 1; transform: none; animation: none !important; }
 .subtitle { margin-top: 18px; font: 400 22px/1.5 var(--sans); color: var(--ink-2); }
 .nv .col p b { font-size: 22px; }
 .bul b, .nw { white-space: nowrap; }
+/* every page title the same size as the project titles */
+.nv h1, .h3 { font-size: 58px; line-height: 1.25; letter-spacing: -.02em; }
+.nv .contact { font-size: 28px; }
+/* Conclusion: three rows, one per point */
+.nv .three { top: 244px; display: flex; flex-direction: column; gap: 0; }
+.nv .three > div { display: grid; grid-template-columns: 100px 600px 1fr; align-items: center; padding: 76px 0; border-bottom: 1px solid var(--line); }
+.nv .three > div:first-child { padding-top: 0; } .nv .three > div:last-child { border: 0; }
+.nv .three svg { width: 56px; height: 56px; margin: 0; }
+.nv .three h2 { font-size: 40px; line-height: 1.35; }
+.nv .three p { margin: 0; }
 
 #hint { position: fixed; right: 18px; bottom: 14px; font: 12px var(--mono); color: #999; }
 @media print { #hint { display: none; } }
@@ -411,14 +421,13 @@ html.still .in { opacity: 1; transform: none; animation: none !important; }
     <div><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6.500 7-6.500s7 2.500 7 6.500M16 4.500a4 4 0 010 7M18.500 15c2.200.9 3.500 2.900 3.500 6"/></svg><h2>เริ่มจากปัญหาของผู้ใช้</h2><p>คุยกับร้านก่อนออกแบบ<br>แล้วแก้ตามผลทดสอบจริง</p></div>
     <div><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.500"/><circle cx="19" cy="5" r="2.500"/><circle cx="19" cy="19" r="2.500"/><path d="M7.300 11l9.400-4.800M7.300 13l9.400 4.800"/></svg><h2>ทำงานร่วมกับทีมได้</h2><p>ทั้ง 4 โปรเจกต์เป็นงานทีม 3–4 คน<br>เขียน spec ให้ทีมใช้ใน KEEPHUB</p></div>
   </div>
-  <p class="close">พร้อมช่วยทีมใน<b>งาน Frontend และ REST API</b><br>และตั้งใจมาเรียนรู้การพัฒนาระบบขนาดใหญ่บน Cloud กับ INET</p>
   <div class="abs foot"><span></span><b>10 / 11</b></div>
 </section>
 
 <section class="slide nv navy" data-name="Q&amp;A">
-  <h1 style="top:220px;font-size:128px">Q&amp;A</h1>
-  <p style="left:156px;top:392px;font-size:40px">ขอบคุณที่รับฟัง ยินดีตอบทุกคำถาม</p>
-  <div class="contact" style="left:156px">
+  <h1 style="top:300px">Q&amp;A</h1>
+  <p style="left:150px;top:396px;font-size:28px">ขอบคุณที่รับฟัง ยินดีตอบทุกคำถาม</p>
+  <div class="contact" style="left:150px">
     <div><span>Email</span><b>borworn.kultumyotin@gmail.com</b></div>
     <div><span>Phone</span><b>098-669-9931</b></div>
     <div><span>GitHub</span><b><a href="https://github.com/Byffify">github.com/Byffify</a></b></div>
